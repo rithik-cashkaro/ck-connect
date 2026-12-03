@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Brand tokens read from cashkaro.com (Dec 2026): blue #0036DA, ink #262626, Figtree. */
+@theme {
+  --color-brand: #0036da;
+  --color-brand-600: #002db8;
+  --color-brand-700: #002494;
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dce6ff;
+  --color-ink: #262626;
+  --color-muted: #5c5c5c;
+  --color-line: #e5e7eb;
+  --color-surface: #f5f7f9;
+  --color-ok: #0a7a43;
+  --color-ok-50: #e8f6ee;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
