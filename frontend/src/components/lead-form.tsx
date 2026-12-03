@@ -56,7 +56,7 @@ export function LeadForm() {
 
   if (status.kind === "done") {
     return (
-      <div role="status" className="rounded-2xl border border-ok-50 bg-ok-50 p-8">
+      <div role="status" className="rounded-3xl border border-ok-50 bg-ok-50 p-8">
         <h2 className="text-2xl font-bold text-ink">
           {intent === "sandbox" ? "Sandbox request received" : "Thanks. We will be in touch."}
         </h2>
@@ -78,7 +78,7 @@ export function LeadForm() {
   const label = "text-[15px] font-medium text-ink";
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+    <form onSubmit={onSubmit} noValidate={false} className="rounded-3xl border border-line bg-white p-6 sm:p-8">
       <fieldset>
         <legend className={label}>What do you need?</legend>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
@@ -202,7 +202,7 @@ export function LeadForm() {
       <button
         type="submit"
         disabled={status.kind === "sending"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-brand px-6 text-base font-semibold text-white hover:bg-brand-600 disabled:opacity-60 sm:w-auto"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-[#3462ff] to-brand px-7 text-base font-semibold text-white shadow-[0_10px_30px_-8px_rgba(0,54,218,0.8)] disabled:opacity-60 sm:w-auto"
       >
         {status.kind === "sending" ? "Sending…" : intent === "sandbox" ? "Request sandbox access" : "Request a call"}
       </button>

@@ -47,3 +47,112 @@ input[type="range"] {
     display: none !important;
   }
 }
+
+/* ---------- Visual system: "midnight card" ---------- */
+@theme {
+  --color-night: #050a1f;
+  --color-night-800: #0a1233;
+  --color-night-700: #111b47;
+  --color-electric: #4d7bff;
+  --color-sky: #a9bdff;
+  --color-amber: #ffb224;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, sans-serif;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite reverse;
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-glow: glow 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+
+/* Deep blue stage with two light sources and a fine grid. */
+.stage {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 55% at 78% 18%, rgba(0, 54, 218, 0.55), transparent 70%),
+    radial-gradient(45% 45% at 8% 92%, rgba(77, 123, 255, 0.28), transparent 70%),
+    radial-gradient(30% 30% at 92% 88%, rgba(255, 178, 36, 0.12), transparent 70%),
+    var(--color-night);
+  color: #fff;
+  overflow: hidden;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(80% 70% at 50% 30%, #000 30%, transparent 100%);
+}
+/* Film grain so large dark areas do not look flat. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+.text-shine {
+  background: linear-gradient(100deg, #ffffff 0%, #a9bdff 38%, #4d7bff 62%, #ffb224 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+}
+
+.pay-card {
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.35), transparent 45%),
+    linear-gradient(135deg, #2f5cff 0%, #0036da 45%, #071a66 100%);
+  box-shadow:
+    0 40px 80px -20px rgba(0, 54, 218, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -24px rgba(0, 54, 218, 0.45);
+}
+
+.paper {
+  background:
+    radial-gradient(50% 40% at 100% 0%, rgba(0, 54, 218, 0.07), transparent 70%),
+    #f7f8fc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-float-slow, .animate-marquee, .animate-rise, .animate-glow {
+    animation: none !important;
+  }
+  .lift:hover { transform: none; }
+}

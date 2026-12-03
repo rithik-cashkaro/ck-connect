@@ -251,7 +251,7 @@ export function WidgetDemo() {
       </div>
 
       <aside className="flex flex-col gap-5">
-        <section className="rounded-2xl bg-[#0f172a] p-5 text-slate-100">
+        <section className="stage rounded-3xl p-5">
           <h2 className="font-mono text-xs font-medium uppercase tracking-widest text-slate-400">Events sent to you</h2>
           <ol aria-live="polite" className="mt-3 min-h-40 space-y-2 font-mono text-[13px]">
             {events.length === 0 ? <li className="text-slate-400">Nothing yet. Tap &quot;Check eligibility&quot;.</li> : null}
@@ -262,12 +262,12 @@ export function WidgetDemo() {
             ))}
           </ol>
         </section>
-        <section className="rounded-2xl border border-line bg-white p-5">
+        <section className="rounded-3xl border border-line bg-white p-5">
           <h2 className="font-mono text-xs font-medium uppercase tracking-widest text-muted">You earn so far</h2>
           <p className="mt-1 text-4xl font-extrabold tracking-tight text-ink">₹{approved ? DEMO_SHARE.toLocaleString("en-IN") : 0}</p>
           <p className="mt-2 text-sm text-muted">Paid only when the bank approves. ₹{DEMO_SHARE} per card is a demo figure.</p>
         </section>
-        <section className="rounded-2xl border border-line bg-surface p-5">
+        <section className="rounded-3xl border border-line bg-surface p-5">
           <h2 className="font-mono text-xs font-medium uppercase tracking-widest text-muted">About this demo</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             Card names and fees are from the Great.cards catalogue. The matching here is a simple income rule so you can

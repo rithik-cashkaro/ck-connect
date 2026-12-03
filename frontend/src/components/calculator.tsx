@@ -98,7 +98,7 @@ export function Calculator({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <section aria-label="Your inputs" className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section aria-label="Your inputs" className="rounded-3xl border border-line bg-white p-6 sm:p-8">
         <fieldset>
           <legend className="font-mono text-xs font-medium uppercase tracking-widest text-muted">Start from</legend>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -165,22 +165,22 @@ export function Calculator({ compact = false }: { compact?: boolean }) {
       </section>
 
       <section aria-label="Estimate" aria-live="polite" className="flex flex-col gap-6">
-        <div className="rounded-2xl bg-brand p-6 text-white sm:p-8">
-          <p className="font-mono text-xs font-medium uppercase tracking-widest text-brand-100">Estimated monthly revenue</p>
-          <p className="mt-2 text-5xl font-extrabold tracking-tight sm:text-6xl">{formatInrCompact(result.monthly)}</p>
+        <div className="stage rounded-3xl p-6 sm:p-8">
+          <p className="font-mono text-xs font-medium uppercase tracking-widest text-sky">Estimated monthly revenue</p>
+          <p className="text-shine mt-2 pb-1 font-display text-6xl font-extrabold tracking-tight sm:text-7xl">{formatInrCompact(result.monthly)}</p>
           <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-white/20 pt-5">
             <div>
-              <dt className="text-sm text-brand-100">A year</dt>
+              <dt className="text-sm text-white/60">A year</dt>
               <dd className="text-xl font-bold">{formatInrCompact(result.yearly)}</dd>
             </div>
             <div>
-              <dt className="text-sm text-brand-100">Per 1,000 users a month</dt>
+              <dt className="text-sm text-white/60">Per 1,000 users a month</dt>
               <dd className="text-xl font-bold">{formatInr(result.per1000Users)}</dd>
             </div>
           </dl>
         </div>
 
-        <div className="rounded-2xl border border-line bg-white p-6">
+        <div className="rounded-3xl border border-line bg-white p-6">
           <h3 className="font-mono text-xs font-medium uppercase tracking-widest text-muted">The funnel behind it</h3>
           <table className="mt-3 w-full text-left text-[15px]">
             <tbody className="divide-y divide-line">
@@ -196,13 +196,13 @@ export function Calculator({ compact = false }: { compact?: boolean }) {
           </table>
         </div>
 
-        <div className="rounded-2xl border border-line bg-surface p-6">
+        <div className="rounded-3xl border border-line bg-surface p-6">
           <h3 className="font-mono text-xs font-medium uppercase tracking-widest text-muted">Read this plainly</h3>
           <p className="mt-2 text-lg font-medium leading-snug text-ink">{v.text}</p>
         </div>
 
         {!compact ? (
-          <div className="rounded-2xl border border-dashed border-line bg-white p-6">
+          <div className="rounded-3xl border border-dashed border-line bg-white p-6">
             <h3 className="font-mono text-xs font-medium uppercase tracking-widest text-muted">Summary you can forward</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-ink">{summary}</p>
           </div>
@@ -211,7 +211,7 @@ export function Calculator({ compact = false }: { compact?: boolean }) {
         <div className="flex flex-wrap gap-3">
           <Link
             href={talkHref}
-            className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-600"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-b from-[#3462ff] to-brand px-6 font-semibold text-white shadow-[0_10px_30px_-8px_rgba(0,54,218,0.8)] transition-transform hover:-translate-y-0.5"
           >
             Talk to us about these numbers
           </Link>
@@ -219,14 +219,14 @@ export function Calculator({ compact = false }: { compact?: boolean }) {
             <button
               type="button"
               onClick={copy}
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-white px-5 font-semibold text-ink hover:border-brand hover:text-brand"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-white px-6 font-semibold text-ink hover:border-brand hover:text-brand"
             >
               {copied ? "Copied" : "Copy summary"}
             </button>
           ) : (
             <Link
               href="/calculator"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-white px-5 font-semibold text-ink hover:border-brand hover:text-brand"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-white px-6 font-semibold text-ink hover:border-brand hover:text-brand"
             >
               Open full calculator
             </Link>

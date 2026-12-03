@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PrintButton } from "@/components/print-button";
-import { ButtonLink, Container, Eyebrow } from "@/components/ui";
+import { ButtonLink, Container, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "One-page brief",
@@ -40,21 +40,18 @@ const pilot = [
 
 export default function PitchPage() {
   return (
-    <Container className="max-w-4xl py-14 lg:py-20">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <Eyebrow>One-page brief</Eyebrow>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-            A new revenue line, without a bank team
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-            For founders, business heads and product leaders deciding whether to add credit cards to their product.
-          </p>
+    <>
+      <PageHero
+        label="One-page brief"
+        title="A new revenue line, without a bank team"
+        intro="For founders, business heads and product leaders deciding whether to add credit cards to their product."
+      >
+        <div className="mt-7">
+          <PrintButton />
         </div>
-        <PrintButton />
-      </div>
-
-      <dl className="mt-10 divide-y divide-line rounded-2xl border border-line bg-white">
+      </PageHero>
+      <Container className="max-w-4xl py-14">
+      <dl className=" divide-y divide-line rounded-2xl border border-line bg-white">
         {blocks.map((b) => (
           <div key={b.label} className="grid gap-2 p-6 sm:grid-cols-[200px_1fr] sm:gap-6">
             <dt className="font-mono text-xs font-medium uppercase tracking-widest text-brand">{b.label}</dt>
@@ -63,7 +60,7 @@ export default function PitchPage() {
         ))}
       </dl>
 
-      <section className="mt-8 rounded-2xl bg-brand p-7 text-white">
+      <section className="mt-8 rounded-3xl bg-gradient-to-br from-brand to-[#071a66] p-8 text-white">
         <h2 className="font-mono text-xs font-medium uppercase tracking-widest text-brand-100">The ask: a 60-day pilot</h2>
         <table className="mt-4 w-full text-left text-base">
           <tbody className="divide-y divide-white/20">
@@ -96,6 +93,7 @@ export default function PitchPage() {
           See the demo
         </ButtonLink>
       </div>
-    </Container>
+      </Container>
+    </>
   );
 }

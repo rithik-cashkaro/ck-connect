@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Calculator } from "@/components/calculator";
 import { Faq } from "@/components/faq";
-import { ButtonLink, CodeBlock, Container, Eyebrow, SectionHeading, Tag } from "@/components/ui";
+import { HeroVisual } from "@/components/hero-visual";
+import { Arrow, ButtonLink, CodeBlock, Container, Eyebrow, SectionHeading, Tag } from "@/components/ui";
 import { issuers, stats } from "@/lib/site";
 
 const paths = [
@@ -87,64 +88,89 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-line bg-gradient-to-b from-brand-50 to-white">
-        <Container className="grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
+      <section className="stage">
+        <Container className="grid items-center gap-10 pb-10 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-24">
           <div>
-            <Tag tone="brand">Early access · Credit cards</Tag>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+            <div className="animate-rise">
+              <Tag tone="dark">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber shadow-[0_0_10px_#ffb224]" />
+                Early access · Credit cards
+              </Tag>
+            </div>
+            <h1 className="animate-rise mt-6 font-display text-5xl font-extrabold leading-[0.98] tracking-tight [animation-delay:80ms] sm:text-7xl">
               Your users already want a credit card.
-              <span className="block text-brand">Earn when they get one.</span>
+              <span className="text-shine block pb-2">Earn when they get one.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+            <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-white/75 [animation-delay:160ms] sm:text-xl">
               CashKaro Connect puts a card marketplace inside your product. We bring the banks, the application journey
               and the support. You add one snippet.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/get-access?intent=talk">Talk to us</ButtonLink>
-              <ButtonLink href="/calculator" variant="secondary">
+            <div className="animate-rise mt-9 flex flex-wrap gap-3 [animation-delay:240ms]">
+              <ButtonLink href="/get-access?intent=talk">
+                Talk to us <Arrow />
+              </ButtonLink>
+              <ButtonLink href="/calculator" variant="ghost">
                 Estimate your revenue
               </ButtonLink>
             </div>
-            <p className="mt-4 font-mono text-xs uppercase tracking-wider text-muted">
+            <p className="animate-rise mt-5 font-mono text-xs uppercase tracking-[0.18em] text-white/50 [animation-delay:320ms]">
               Sandbox opens with any work email. No contract needed.
             </p>
           </div>
-          <div className="min-w-0">
-            <CodeBlock title="your-app.html" code={snippet} />
-            <p className="mt-3 text-sm text-muted">
-              Preview of the embedded widget integration. Prefer zero engineering? Use the hosted link.
-            </p>
+          <div className="animate-rise min-w-0 [animation-delay:200ms]">
+            <HeroVisual />
           </div>
         </Container>
-      </section>
 
-      {/* Stats */}
-      <section aria-label="Key figures" className="border-b border-line">
-        <Container className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {stats.map((s) => (
-            <div key={s.label} className="py-8 sm:px-8 sm:first:pl-0">
-              <p className="text-5xl font-extrabold tracking-tight text-ink">{s.value}</p>
-              <p className="mt-2 font-mono text-xs font-medium uppercase tracking-widest text-brand">{s.label}</p>
-              <p className="mt-1 text-sm text-muted">{s.caption}</p>
-            </div>
-          ))}
+        {/* Stats */}
+        <Container className="pb-12">
+          <dl className="glass grid divide-y divide-white/10 rounded-3xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {stats.map((s) => (
+              <div key={s.label} className="px-7 py-7">
+                <dd className="font-display text-6xl font-extrabold tracking-tight text-white">{s.value}</dd>
+                <dt className="mt-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-sky">{s.label}</dt>
+                <p className="mt-1 text-sm text-white/60">{s.caption}</p>
+              </div>
+            ))}
+          </dl>
         </Container>
+
+        {/* Issuer marquee */}
+        <div className="border-t border-white/10 py-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+          <p className="sr-only">Cards from issuers including {issuers.join(", ")}.</p>
+          <div aria-hidden="true" className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-lg font-semibold text-white/55">
+            {[...issuers, ...issuers].map((name, i) => (
+              <span key={`${name}-${i}`} className="flex items-center gap-10">
+                {name}
+                <span className="h-1 w-1 rounded-full bg-white/30" />
+              </span>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Paths */}
-      <section className="py-16">
+      <section className="paper py-20">
         <Container className="grid gap-5 md:grid-cols-3">
           {paths.map((p) => (
             <Link
               key={p.n}
               href={p.href}
-              className="group flex flex-col rounded-2xl border border-line bg-white p-6 transition-colors hover:border-brand"
+              className="lift group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-7 hover:border-brand"
             >
-              <Eyebrow index={p.n}>{p.label}</Eyebrow>
-              <h2 className="mt-3 text-xl font-bold text-ink group-hover:text-brand">{p.title}</h2>
-              <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{p.body}</p>
-              <div className="mt-5">
+              <span aria-hidden="true" className="absolute -right-3 -top-6 font-display text-[120px] font-extrabold leading-none text-brand-50 transition-colors group-hover:text-brand-100">
+                {p.n}
+              </span>
+              <div className="relative">
+                <Eyebrow index={p.n}>{p.label}</Eyebrow>
+                <h2 className="mt-4 font-display text-2xl font-bold text-ink">{p.title}</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.body}</p>
+              </div>
+              <div className="relative mt-6 flex items-center justify-between">
                 <Tag>{p.tag}</Tag>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                  <Arrow />
+                </span>
               </div>
             </Link>
           ))}
@@ -152,7 +178,7 @@ export default function HomePage() {
       </section>
 
       {/* Platform */}
-      <section id="platform" className="scroll-mt-20 border-t border-line bg-surface py-20">
+      <section id="platform" className="scroll-mt-20 bg-white py-24">
         <Container>
           <SectionHeading
             index="01"
@@ -160,53 +186,81 @@ export default function HomePage() {
             title="What is CashKaro Connect?"
             intro="A way for products with an engaged user base to offer credit cards, and earn from every approval, without becoming a financial services company."
           />
-          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
-            {platform.map((f, i) => (
-              <div key={f.title} className="bg-white p-7">
-                <p className="font-mono text-sm font-semibold text-brand">0{i + 1}</p>
-                <h3 className="mt-2 text-xl font-bold text-ink">{f.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-muted">{f.body}</p>
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            <div className="stage rounded-3xl p-8 lg:col-span-2">
+              <p className="font-mono text-sm font-semibold text-amber">01</p>
+              <h3 className="mt-2 font-display text-3xl font-bold">{platform[0].title}</h3>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-white/70">{platform[0].body}</p>
+              <div className="mt-7 max-w-xl">
+                <CodeBlock title="your-app.html" code={snippet} />
+              </div>
+              <p className="mt-3 text-sm text-white/50">Preview of the embedded widget integration. Prefer zero engineering? Use the hosted link.</p>
+            </div>
+            <div className="lift rounded-3xl border border-line bg-white p-8">
+              <p className="font-mono text-sm font-semibold text-brand">02</p>
+              <h3 className="mt-2 font-display text-2xl font-bold text-ink">{platform[1].title}</h3>
+              <p className="mt-3 text-base leading-relaxed text-muted">{platform[1].body}</p>
+              <ul aria-hidden="true" className="mt-7 space-y-2.5">
+                {["Strong match", "Good match", "Hidden: unlikely"].map((l, i) => (
+                  <li key={l} className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-sm font-semibold ${i === 2 ? "border-dashed border-line text-muted" : "border-brand-100 bg-brand-50 text-ink"}`}>
+                    <span className="flex items-center gap-3">
+                      <span className={`h-6 w-9 rounded-md ${i === 2 ? "bg-line" : "bg-gradient-to-br from-electric to-brand"}`} />
+                      Card {String.fromCharCode(65 + i)}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-wider">{l}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {platform.slice(2).map((f, i) => (
+              <div key={f.title} className={`lift rounded-3xl border border-line p-8 ${i === 1 ? "bg-brand-50 lg:col-span-2" : "bg-white"}`}>
+                <p className="font-mono text-sm font-semibold text-brand">0{i + 3}</p>
+                <h3 className="mt-2 font-display text-2xl font-bold text-ink">{f.title}</h3>
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">{f.body}</p>
+                {i === 1 ? (
+                  <ol aria-hidden="true" className="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand">
+                    {["Taps", "Applications", "Approvals", "Earnings"].map((s, n) => (
+                      <li key={s} className="flex items-center gap-2">
+                        {n > 0 ? <span className="text-brand/40">→</span> : null}
+                        <span className="rounded-full border border-brand-100 bg-white px-3 py-1.5">{s}</span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
               </div>
             ))}
           </div>
-
-          <div className="mt-10 rounded-2xl border border-line bg-white p-7">
-            <h3 className="font-mono text-xs font-medium uppercase tracking-widest text-muted">Cards from issuers including</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {issuers.map((name) => (
-                <li key={name} className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink">
-                  {name}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm text-muted">
-              Catalogue coverage on Great.cards. Which issuers are available on your platform is confirmed during
-              onboarding.
-            </p>
-          </div>
+          <p className="mt-6 text-sm text-muted">
+            Issuers named on this page are catalogue coverage on Great.cards. Which issuers are available on your platform is
+            confirmed during onboarding.
+          </p>
         </Container>
       </section>
 
       {/* How it works */}
-      <section id="how-it-works" className="scroll-mt-20 py-20">
+      <section id="how-it-works" className="stage scroll-mt-20 py-24">
         <Container>
           <SectionHeading
+            dark
             index="02"
             label="Path to live"
             title="How it works"
             intro="Two steps you can take today without talking to anyone. Three more to be live with your users."
           />
-          <ol className="mt-10 grid gap-5 md:grid-cols-5">
+          <ol className="relative mt-14 grid gap-6 md:grid-cols-5">
+            <span aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-electric via-white/30 to-transparent md:block" />
             {steps.map((s, i) => (
-              <li key={s.title} className="flex flex-col rounded-2xl border border-line bg-white p-5">
-                <p className="text-3xl font-extrabold text-brand">{i + 1}</p>
-                <h3 className="mt-3 text-lg font-bold leading-snug text-ink">{s.title}</h3>
+              <li key={s.title} className="relative">
+                <span className={`relative flex h-12 w-12 items-center justify-center rounded-full font-display text-lg font-bold ${i < 2 ? "bg-gradient-to-b from-[#3462ff] to-brand text-white shadow-[0_0_30px_rgba(77,123,255,0.7)]" : "border border-white/25 bg-night-800 text-white"}`}>
+                  {i + 1}
+                </span>
+                <h3 className="mt-5 font-display text-xl font-bold leading-snug">{s.title}</h3>
                 {"badge" in s ? (
                   <div className="mt-2">
-                    <Tag tone="ok">{s.badge}</Tag>
+                    <Tag tone="dark">{s.badge}</Tag>
                   </div>
                 ) : null}
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.body}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/65">{s.body}</p>
               </li>
             ))}
           </ol>
@@ -214,30 +268,30 @@ export default function HomePage() {
       </section>
 
       {/* What you get */}
-      <section id="what-you-get" className="scroll-mt-20 border-t border-line bg-surface py-20">
+      <section id="what-you-get" className="paper scroll-mt-20 py-24">
         <Container>
           <SectionHeading index="03" label="Partnership" title="What you get" />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((b, i) => (
-              <div key={b.title} className="rounded-2xl border border-line bg-white p-6">
-                <p className="font-mono text-sm font-semibold text-brand">0{i + 1}</p>
-                <h3 className="mt-2 text-lg font-bold text-ink">{b.title}</h3>
+              <div key={b.title} className="lift rounded-3xl border border-line bg-white p-7">
+                <p className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-50 font-mono text-sm font-semibold text-brand">0{i + 1}</p>
+                <h3 className="mt-5 font-display text-xl font-bold text-ink">{b.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{b.body}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 grid gap-6 rounded-2xl border border-line bg-white p-7 lg:grid-cols-[1fr_1.2fr]">
+          <div className="mt-8 grid gap-6 rounded-3xl bg-gradient-to-br from-brand to-[#071a66] p-8 text-white lg:grid-cols-[1fr_1.2fr]">
             <div>
-              <h3 className="text-xl font-bold text-ink">Where it fits best</h3>
-              <p className="mt-2 text-base leading-relaxed text-muted">
+              <h3 className="font-display text-2xl font-bold">Where it fits best</h3>
+              <p className="mt-2 text-base leading-relaxed text-white/75">
                 Products with salaried or income-verified users, between 1 lakh and 50 lakh monthly actives, and no card
                 or lending partner today.
               </p>
             </div>
             <ul className="flex flex-wrap content-start gap-2">
               {audiences.map((a) => (
-                <li key={a} className="rounded-full border border-brand-100 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand">
+                <li key={a} className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-medium">
                   {a}
                 </li>
               ))}
@@ -247,7 +301,7 @@ export default function HomePage() {
       </section>
 
       {/* Calculator */}
-      <section id="calculator" className="scroll-mt-20 py-20">
+      <section id="calculator" className="scroll-mt-20 bg-white py-24">
         <Container>
           <SectionHeading
             index="04"
@@ -255,42 +309,39 @@ export default function HomePage() {
             title="What could this earn in your product?"
             intro="Three inputs and a plain answer. Change any assumption."
           />
-          <div className="mt-10">
+          <div className="mt-12">
             <Calculator compact />
           </div>
         </Container>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="scroll-mt-20 border-t border-line bg-surface py-20">
+      <section id="faq" className="paper scroll-mt-20 py-24">
         <Container>
           <SectionHeading index="05" label="Details" title="Questions leadership teams ask" />
-          <div className="mt-10">
+          <div className="mt-12">
             <Faq />
           </div>
         </Container>
       </section>
 
       {/* Closing CTA */}
-      <section className="bg-brand py-20 text-white">
-        <Container className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium uppercase tracking-widest text-brand-100">Build together</p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">What are your users worth?</h2>
-            <p className="mt-4 text-lg leading-relaxed text-brand-100">
-              Bring your monthly user number. We will bring an estimate, a placement suggestion and a 60-day pilot plan.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/get-access?intent=talk" variant="inverse">
-              Talk to us
+      <section className="stage py-24">
+        <Container className="text-center">
+          <Eyebrow dark>Build together</Eyebrow>
+          <h2 className="text-shine mx-auto mt-5 max-w-4xl pb-2 font-display text-5xl font-extrabold leading-[1] tracking-tight sm:text-7xl">
+            What are your users worth?
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
+            Bring your monthly user number. We will bring an estimate, a placement suggestion and a 60-day pilot plan.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <ButtonLink href="/get-access?intent=talk">
+              Talk to us <Arrow />
             </ButtonLink>
-            <Link
-              href="/get-access"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 font-semibold text-white hover:bg-white/10"
-            >
+            <ButtonLink href="/get-access" variant="ghost">
               Open a sandbox
-            </Link>
+            </ButtonLink>
           </div>
         </Container>
       </section>

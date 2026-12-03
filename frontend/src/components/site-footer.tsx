@@ -33,20 +33,20 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="no-print border-t border-line bg-surface">
+    <footer className="no-print bg-night text-white">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Wordmark />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">{site.tagline}</p>
-          <p className="mt-4 text-sm text-muted">From the team behind CashKaro and Great.cards.</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">{site.tagline}</p>
+          <p className="mt-4 text-sm text-white/60">From the team behind CashKaro and Great.cards.</p>
         </div>
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h2 className="font-mono text-xs font-medium uppercase tracking-widest text-muted">{col.title}</h2>
+            <h2 className="font-mono text-xs font-medium uppercase tracking-widest text-white/50">{col.title}</h2>
             <ul className="mt-4 space-y-1">
               {col.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="inline-flex min-h-9 items-center text-[15px] text-ink hover:text-brand">
+                  <Link href={l.href} className="inline-flex min-h-9 items-center text-[15px] text-white/85 hover:text-white">
                     {l.label}
                   </Link>
                 </li>
@@ -55,7 +55,7 @@ export function SiteFooter() {
           </nav>
         ))}
       </Container>
-      <Container className="border-t border-line py-6 text-sm text-muted">
+      <Container className="border-t border-white/10 py-6 text-sm text-white/50">
         <p>
           Credit cards are issued by the respective banks at their sole discretion. {site.name} refers users and does
           not issue credit.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, CodeBlock, Container, Eyebrow, Tag } from "@/components/ui";
+import { ButtonLink, CodeBlock, Container, PageHero, Tag } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Docs preview",
@@ -67,18 +67,14 @@ const levels = [
 
 export default function DocsPage() {
   return (
-    <Container className="max-w-4xl py-14 lg:py-20">
-      <div className="flex flex-wrap items-center gap-3">
-        <Eyebrow>Docs</Eyebrow>
-        <Tag tone="brand">Preview</Tag>
-      </div>
-      <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">Three ways to integrate</h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-        This page describes the planned integration surface. Names and fields may change before general availability.
-        Your sandbox carries the current reference.
-      </p>
-
-      <div className="mt-10 space-y-8">
+    <>
+      <PageHero
+        label="Docs · Preview"
+        title="Three ways to integrate"
+        intro="This page describes the planned integration surface. Names and fields may change before general availability. Your sandbox carries the current reference."
+      />
+      <Container className="max-w-4xl py-14">
+      <div className="space-y-8">
         {levels.map((l) => (
           <section key={l.n} className="rounded-2xl border border-line bg-white p-6 sm:p-7">
             <div className="flex flex-wrap items-center gap-3">
@@ -133,6 +129,7 @@ export default function DocsPage() {
           See the demo
         </ButtonLink>
       </div>
-    </Container>
+      </Container>
+    </>
   );
 }
