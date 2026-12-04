@@ -18,7 +18,7 @@ export default function DemoPage() {
       <Container className="py-14">
         <WidgetDemo />
         <div className="mt-14 flex flex-wrap items-center gap-3 border-t border-line pt-8">
-          <ButtonLink href="/get-access">Open a sandbox</ButtonLink>
+          <ButtonLink href="/sandbox">Open a sandbox</ButtonLink>
           <ButtonLink href="/calculator" variant="secondary">
             Estimate your revenue
           </ButtonLink>

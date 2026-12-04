@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useId, useState } from "react";
 import { apiMode, createLead, validateWorkEmail, type LeadIntent } from "@/lib/api";
@@ -49,6 +50,7 @@ export function LeadForm() {
       appCategory: String(data.get("appCategory") ?? ""),
       monthlyUsers: String(data.get("monthlyUsers") ?? ""),
       message: String(data.get("message") ?? "") || undefined,
+      website: String(data.get("website") ?? ""),
       estimate: attach && hasEstimate ? { mau, monthly } : undefined,
     });
     setStatus(result.ok ? { kind: "done", mode: result.mode } : { kind: "error", message: result.error });
@@ -62,9 +64,14 @@ export function LeadForm() {
         </h2>
         <p className="mt-3 text-base leading-relaxed text-ink">
           {intent === "sandbox"
-            ? "We will email your sandbox login to the address you gave."
+            ? "Your sandbox is self-serve: sign in with the same work email to open it now."
             : "Someone from the Connect team will reply to the address you gave."}
         </p>
+        {intent === "sandbox" ? (
+          <Link href="/sandbox" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-semibold text-white hover:bg-brand-600">
+            Open the sandbox
+          </Link>
+        ) : null}
         {status.mode === "mock" ? (
           <p className="mt-4 rounded-lg bg-white px-4 py-3 font-mono text-sm text-muted">
             Preview build: the backend is not connected, so this request was not sent or stored.
@@ -78,7 +85,7 @@ export function LeadForm() {
   const label = "text-[15px] font-medium text-ink";
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="rounded-3xl border border-line bg-white p-6 sm:p-8">
+    <form onSubmit={onSubmit} noValidate={false} className="relative rounded-3xl border border-line bg-white p-6 sm:p-8">
       <fieldset>
         <legend className={label}>What do you need?</legend>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
@@ -182,6 +189,14 @@ export function LeadForm() {
           Anything we should know? <span className="font-normal text-muted">(optional)</span>
         </label>
         <textarea id={`${id}-msg`} name="message" rows={3} className={`${input} py-3`} />
+      </div>
+
+      {/* Honeypot: hidden from people, tempting to bots. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Website
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
       </div>
 
       {hasEstimate ? (

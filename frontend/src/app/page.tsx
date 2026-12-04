@@ -18,9 +18,9 @@ const paths = [
     n: "02",
     label: "Test",
     title: "Open a sandbox",
-    body: "Run the full loop with test data: offer, match, application, approval, payout.",
+    body: "Run the full loop: live card matching, test applications, simulated approvals and events.",
     tag: "Any work email",
-    href: "/get-access",
+    href: "/sandbox",
   },
   {
     n: "03",
@@ -339,7 +339,7 @@ export default function HomePage() {
             <ButtonLink href="/get-access?intent=talk">
               Talk to us <Arrow />
             </ButtonLink>
-            <ButtonLink href="/get-access" variant="ghost">
+            <ButtonLink href="/sandbox" variant="ghost">
               Open a sandbox
             </ButtonLink>
           </div>

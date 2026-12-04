@@ -3,6 +3,7 @@ import "@fontsource-variable/figtree";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import { AuthLanding } from "@/components/auth-landing";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <AuthLanding />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

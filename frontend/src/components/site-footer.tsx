@@ -25,7 +25,7 @@ const columns = [
   {
     title: "Get started",
     links: [
-      { href: "/get-access", label: "Open a sandbox" },
+      { href: "/sandbox", label: "Open a sandbox" },
       { href: "/get-access?intent=talk", label: "Talk to us" },
     ],
   },
