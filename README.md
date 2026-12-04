@@ -4,8 +4,8 @@ Embedded credit cards for consumer apps. Partners add one integration; CashKaro 
 
 | Folder | What it is | Status |
 |---|---|---|
-| `frontend/` | Marketing site, calculator, live demo, lead form, one-page brief, docs preview (Next.js) | Built |
-| `backend/` | API for leads, sandbox, matching, applications, reporting (Supabase / SQL planned) | Not started |
+| `frontend/` | Marketing site, calculator, live demo, lead form, one-page brief, docs preview, sandbox console (Next.js) | Built |
+| `backend/` | Supabase: leads, sandbox accounts, live card matching, test applications and events | Sandbox live |
 | `docs/` | API contract, decisions, open questions | Living |
 
 Frontend and backend are separate projects. The frontend talks to the backend only through `frontend/src/lib/api.ts`.

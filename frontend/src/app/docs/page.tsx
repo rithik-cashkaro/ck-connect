@@ -124,7 +124,7 @@ export default function DocsPage() {
       </section>
 
       <div className="mt-12 flex flex-wrap gap-3 border-t border-line pt-8">
-        <ButtonLink href="/get-access">Open a sandbox</ButtonLink>
+        <ButtonLink href="/sandbox">Open a sandbox</ButtonLink>
         <ButtonLink href="/demo" variant="secondary">
           See the demo
         </ButtonLink>

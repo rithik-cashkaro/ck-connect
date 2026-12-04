@@ -49,6 +49,7 @@ export const nav = [
   { href: "/calculator", label: "Calculator" },
   { href: "/demo", label: "Live demo" },
   { href: "/docs", label: "Docs" },
+  { href: "/sandbox", label: "Sandbox" },
 ] as const;
 
 export const appCategories = [
