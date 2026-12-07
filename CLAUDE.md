@@ -32,6 +32,8 @@ Senior decision makers: founders, business heads, VPs and directors of product, 
 ## Backend notes
 - Source of truth: `backend/supabase/migrations` and `backend/supabase/functions`. Deployed with the Supabase MCP tools or CLI.
 - Tables: `leads` (service role only), `partners`, `sandbox_applications`, `sandbox_events`. Row-level security on all; clients have read access to their own rows and write only through `sandbox_*` RPCs.
+- Privileged SECURITY DEFINER bodies live in the unexposed `private` schema; `public.sandbox_*` are SECURITY INVOKER wrappers. Keep new privileged functions in `private`.
+- The database is Postgres (Supabase), not MySQL.
 - Edge functions: `leads` and `journey`, both public (`verify_jwt` off) with their own validation and limits.
 - The sandbox stores no end-user data. PIN code and income are passed to Great.cards for the eligibility check and discarded.
 
