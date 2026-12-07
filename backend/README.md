@@ -29,7 +29,8 @@ supabase functions deploy leads --no-verify-jwt
 supabase functions deploy journey --no-verify-jwt
 ```
 
-## Known, intentional linter notices
+## Security layout
 
-- `sandbox_*` functions are SECURITY DEFINER and callable by signed-in users. Each resolves the caller's own partner from `auth.uid()`.
-- `leads` has row-level security with no policies, so no client can read or write it.
+- Privileged sandbox functions live in the `private` schema, which is not exposed over the API. The `public.sandbox_*` functions are thin wrappers with the same names, so clients call them exactly as before.
+- `leads` has an explicit deny-all policy for `anon` and `authenticated`; only the `leads` edge function (service role) writes to it.
+- The Supabase health check (security, performance, health) reported no issues on 7 Dec 2026.
